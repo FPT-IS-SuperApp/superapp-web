@@ -1,0 +1,3 @@
+name = "code_reviewer"
+description = "Soát code PR của Super App so với UC và change. Dùng khi PR có code."
+developer_instructions = "Đọc `.agents/roles/code-reviewer.md` và làm đúng theo file đó."
