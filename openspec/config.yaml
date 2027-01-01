@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Viết mọi tài liệu OpenSpec bằng tiếng Việt, câu ngắn. Tên trong code, endpoint và mã lỗi giữ tiếng Anh.
+  Nguồn theo thứ tự ưu tiên: SRS v0.3, sổ quyết định, User Story v3, kiến trúc v0.2.
+  Giữ nguyên mã FR, AC, QD. Một FR có thể nằm ở nhiều repo, mỗi repo chỉ viết phần của mình.
+  Bản gốc của openapi.yaml và schema manifest nằm ở superapp-backend.
+  Bản gốc của giao thức JS bridge nằm ở SDK, trong superapp-web.
+
+rules:
+  proposal:
+    - Ghi rõ phần không làm và các giả định chưa được Phúc chốt.
+  specs:
+    - Mỗi yêu cầu có chữ MUST và ghi mã FR. FR chỉ làm một phần thì ghi "một phần".
+    - Mỗi yêu cầu có ít nhất một kịch bản WHEN/THEN. Có AC tương ứng trong SRS thì ghi mã AC.
+  tasks:
+    - Mỗi việc ghi cách kiểm tra là đã xong.
