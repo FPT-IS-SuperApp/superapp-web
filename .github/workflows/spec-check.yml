@@ -1,0 +1,38 @@
+name: spec-check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: sửa tiêu đề PR thì kiểm lại
+
+permissions:
+  contents: read
+
+jobs:
+  spec-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # cần đủ lịch sử để so với base
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.20.0"
+      - name: Spec đúng mẫu OpenSpec
+        if: ${{ !cancelled() }}
+        run: npx -y @fission-ai/openspec@2.5.0 validate --all --strict
+        env:
+          OPENSPEC_TELEMETRY: "0"
+      - name: Test của check-trace
+        if: ${{ !cancelled() }}
+        run: node --test scripts/*.test.mjs
+      - name: Mã R, UC, FR, AC nối được với nhau
+        if: ${{ !cancelled() }}
+        run: node scripts/check-trace.mjs
+      - name: Code và spec không đi chung một PR
+        if: ${{ !cancelled() }}
+        run: node scripts/check-trace.mjs --pr "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
