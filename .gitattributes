@@ -3,3 +3,4 @@
 .claude/skills/impeccable/** -text
 .agents/skills/design-taste-frontend/** -text
 .claude/skills/design-taste-frontend/** -text
+graphify-out/graph.json merge=graphify
