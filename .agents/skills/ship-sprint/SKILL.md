@@ -18,18 +18,20 @@ Chạy cho `superapp-backend`, `superapp-web`, `superapp-mobile` của org `FPT-
 
 ```
 gh run list --repo FPT-IS-SuperApp/<repo> --branch main --limit 5
-gh pr list --repo FPT-IS-SuperApp/<repo> --label needs-spec --state open
+gh pr list --repo FPT-IS-SuperApp/<repo> --label needs-spec --state all
 gh pr list --repo FPT-IS-SuperApp/<repo> --state open
 git -C <đường dẫn repo> fetch --tags
 ```
 
+PR gắn `needs-spec` thường đã gộp, nên phải tìm cả PR đã đóng. Kết quả rỗng thì chạy thêm `gh label list --repo FPT-IS-SuperApp/<repo> --search needs-spec`: nhãn chưa có trên repo thì ghi "chưa kiểm được".
+
 Hỏi người giữ vai: trên sheet còn lỗi nghiêm trọng nào đang mở không? Agent không tự đọc được câu này.
 
-Mỗi điều kiện trong `shipping.md` ghi đạt, chưa đạt hoặc chưa kiểm được. Còn một điều chưa đạt thì dừng và báo, không soạn lệnh.
+Mỗi điều kiện trong `shipping.md` ghi đạt, chưa đạt hoặc chưa kiểm được. Còn một điều chưa đạt thì dừng và báo, không soạn lệnh. Chỉ đi tiếp khi người dùng nói người quản lý sprint đã quyết, và ghi điều đó vào ghi chú phát hành. Sửa gấp thì dùng điều kiện riêng ở mục "Sửa gấp giữa sprint" của `shipping.md`.
 
 ## 2. Soạn ghi chú phát hành
 
-Lấy từ các change vừa archive trong sprint và `git log <tag trước>..origin/main`. Theo các mục trong `shipping.md`. Migration thì ghi tên file và trả lời: code của bản trước có chạy được sau migration này không? Không rõ thì ghi là chưa rõ.
+Lấy từ các change vừa archive trong sprint và `git log <tag trước>..origin/main` (chưa có tag nào thì `git log origin/main`). Theo các mục trong `shipping.md`. Migration thì ghi tên file và trả lời: code của bản trước có chạy được sau migration này không? Không rõ thì ghi là chưa rõ.
 
 ## 3. In lệnh theo đúng thứ tự
 

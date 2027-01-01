@@ -3,6 +3,8 @@ name: spec-check
 on:
   pull_request:
     types: [opened, synchronize, reopened, edited] # edited: sửa tiêu đề PR thì kiểm lại
+  push:
+    branches: [main] # shipping.md đòi CI của main xanh trước khi gắn tag
 
 permissions:
   contents: read
@@ -31,7 +33,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: node scripts/check-trace.mjs
       - name: Code và spec không đi chung một PR
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: node scripts/check-trace.mjs --pr "$BASE_SHA"
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

@@ -24,10 +24,12 @@ Base là `origin/<baseRefName>`. Liệt kê file: `git diff --name-only <base>..
 
 | Loại | Dấu hiệu | Gọi vai |
 |---|---|---|
-| code | Có file code theo định nghĩa của `scripts/check-trace.mjs` | `code-reviewer`. Thêm `security-reviewer` khi diff đụng một dòng trong bảng "Vùng nhạy cảm" của `.agents/roles/security-reviewer.md` |
+| code | Có file code theo định nghĩa của `scripts/check-trace.mjs` | `code-reviewer` |
 | archive | Không có code, có file mới trong `openspec/changes/archive/` | Không gọi, chỉ chạy lệnh kiểm |
 | spec | Không có code, đổi `specs/` hoặc `openspec/changes/` | `spec-reviewer` |
 | khác | Chỉ có `docs/`, cấu hình, công cụ | Không gọi, chỉ chạy lệnh kiểm |
+
+Loại nào cũng vậy: diff đụng một dòng trong bảng "Vùng nhạy cảm" của `.agents/roles/security-reviewer.md` thì gọi thêm `security-reviewer`. Ví dụ: spec PR đổi phân quyền, PR chỉ sửa `.github/` hoặc `.railway/`.
 
 ## 3. Chạy lệnh kiểm
 
@@ -38,7 +40,7 @@ node scripts/check-trace.mjs --pr <base>
 node scripts/check-trace.mjs --change <tên change>
 ```
 
-Đặt biến môi trường `PR_TITLE` bằng tiêu đề PR trước lệnh `--pr`. Lệnh `--change` chỉ chạy cho code PR có change. Ở web và mobile, CI không có `specs/`, nên lần chạy này là lần duy nhất mã được đối chiếu đủ: thấy dòng "CHƯA KIỂM được mã" thì ghi vào kết luận.
+Đặt biến môi trường `PR_TITLE` bằng tiêu đề PR trước lệnh `--pr` (PowerShell: `$env:PR_TITLE = "feat(UC-04): ..."`). Lệnh `--change` chỉ chạy cho code PR có change. Ở web và mobile, CI không có `specs/`, nên lần chạy này là lần duy nhất mã được đối chiếu đủ: thấy dòng "CHƯA KIỂM được mã" thì ghi vào kết luận.
 
 Code PR thì chạy thêm các lệnh ở mục kiểm tra trong `AGENTS.md`.
 

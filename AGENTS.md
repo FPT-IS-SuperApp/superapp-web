@@ -6,11 +6,13 @@ Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ n
 ## Đọc gì khi nào
 
 - Trước khi viết proposal hoặc đổi hành vi: đọc UC liên quan trong `../superapp-backend/specs/use-cases/`, R trong `../superapp-backend/specs/business-requirements/`, và luật trong `../superapp-backend/specs/entities/<context>.md`.
-- Chưa biết story thuộc UC nào: tìm mã story trong frontmatter, `rg "S21\b" ../superapp-backend/specs/use-cases`.
+- Chưa biết story thuộc UC nào: tìm mã story trong frontmatter, `rg "S21\b" ../superapp-backend/specs/use-cases`. Trường `repos` của UC không có repo này thì dừng và báo người giao.
 - Gặp mã QD, CH, RR, hoặc định chọn khác với cách đang làm: tìm trong `../superapp-backend/docs/decisions.md` và `../superapp-backend/docs/adr/README.md`.
+- Gặp `[MÂU THUẪN: MT-n]` trong spec: hỏi người dùng, không tự chọn một bên. Bảng gom ở cuối `../superapp-backend/docs/decisions.md`.
 - Đặt tên trong code hoặc trên màn hình: theo `../superapp-backend/specs/glossary.md`.
 - Mở nhánh, mở PR, hoặc không chắc ai duyệt: đọc `../superapp-backend/docs/workflow.md`.
 - Đưa bản mới lên, hoặc quay lại bản cũ: đọc `../superapp-backend/docs/shipping.md`.
+- Cài máy từ đầu: đọc `../superapp-backend/docs/onboarding.md`.
 - Gọi API: đọc `../superapp-backend/openapi/openapi.yaml`. Thiếu endpoint hoặc trường thì mở change ở backend, không tự đặt ra.
 - Ẩn hoặc hiện nút theo vai trò: đọc `../superapp-backend/specs/actors-and-permissions.md`.
 - Đóng gói mini-app hoặc sửa manifest: đọc `../superapp-backend/specs/mini-app-package.md`.
@@ -20,6 +22,8 @@ Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ n
 ## Kiến trúc và chỗ đặt code
 
 Cây thư mục đề xuất nằm ở `openspec/changes/demo-local/design.md`, đang chờ Phúc chốt: `apps/cms`, `packages/sdk`, `miniapps/reimbursement`. Chưa chốt thì không tự dựng khung.
+
+[MÂU THUẪN: MT-17. QD-64 đã chốt để mini-app mẫu ở repo thứ tư, còn `demo-local` đặt ở `miniapps/reimbursement` trong repo này.]
 
 - Luật nghiệp vụ nằm ở API. Web chỉ dùng port ở rìa: gọi API, bridge, lưu trên máy. Component không gọi thẳng `fetch`, `window.SuperAppBridge` hay `sessionStorage`.
 - CMS chia theo `features/`, mỗi màn hình một thư mục, giữ giao diện và lời gọi API của chính nó.
@@ -50,8 +54,8 @@ Giao thức có bản gốc ở repo này. Đổi tên hàm, tham số, mã lỗ
 |---|---|---|
 | Hành vi mới hoặc đổi | Có. Nhánh `spec/UC-xx-<tên>`, rồi `feat/UC-xx-<tên>` từ `main` sau khi spec PR đã gộp | `feat(UC-04): ...` |
 | Sửa bug cho đúng spec đang có | Không. Test tái hiện bug, tên test ghi mã AC | `fix(UC-04): ...` |
-| Refactor, công cụ, tài liệu | Không | `refactor: ...`, `chore: ...`, `docs: ...` |
-| Sửa gấp | Code trước, gắn nhãn `needs-spec`, spec PR trong 24 giờ | `fix(UC-04): ...` |
+| Refactor, công cụ, tài liệu, bug kỹ thuật không thuộc UC nào | Không | `refactor: ...`, `chore: ...`, `docs: ...` |
+| Sửa gấp có đổi hành vi | Code trước, gắn nhãn `needs-spec`, spec PR trong 24 giờ | `fix(UC-04): ...` |
 
 - Tạo change bằng `/openspec-propose`, làm bằng `/openspec-apply-change`, xong thì `/openspec-archive-change` (Codex: `$openspec-...`). Tên change viết thường, không dấu: `uc-04-nop-goi-zip`.
 - Code PR chỉ sửa `tasks.md` và `design.md` trong thư mục change. Cần đổi spec thì dừng, mở spec PR.
@@ -77,7 +81,7 @@ node --test scripts/*.test.mjs
 Code PR có change thì thêm `node scripts/check-trace.mjs --change <tên>`. Trước khi mở PR, chạy skill `review-pr`.
 
 - CI của repo này không có `specs/`, nên mã chỉ được đối chiếu đủ khi chạy trên máy có `../superapp-backend`. Thấy "CHƯA KIỂM được mã" thì chưa xong.
-- `scripts/check-trace.mjs` có bản gốc ở `superapp-backend`. Sửa ở đó rồi chép sang.
+- `scripts/check-trace.mjs`, `.agents/roles/`, skill `review-pr` và `ship-sprint` có bản gốc ở `superapp-backend`. Sửa ở đó rồi chép sang.
 
 ## graphify
 
