@@ -1,0 +1,5 @@
+# Skill tải về: giữ nguyên từng byte. Git trên Windows đổi sang CRLF làm hỏng launcher sh của impeccable.
+.agents/skills/impeccable/** -text
+.claude/skills/impeccable/** -text
+.agents/skills/design-taste-frontend/** -text
+.claude/skills/design-taste-frontend/** -text
