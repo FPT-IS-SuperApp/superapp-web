@@ -13,6 +13,7 @@ Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ n
 - Mở nhánh, mở PR, hoặc không chắc ai duyệt: đọc `../superapp-backend/docs/workflow.md`.
 - Đưa bản mới lên, hoặc quay lại bản cũ: đọc `../superapp-backend/docs/shipping.md`.
 - Cài máy từ đầu: đọc `../superapp-backend/docs/onboarding.md`.
+- Thiết kế màn hình CMS, hàm SDK: xem hình ở `docs/diagrams.md`, lấy mẫu theo bảng ở `docs/README.md`.
 - Vẽ hoặc sửa sơ đồ, kể cả trong `design.md`: đọc `../superapp-backend/specs/diagrams/README.md`. Chỉ dùng Mermaid trong `.md`.
 - Viết báo cáo review, pentest, hiệu năng, đối chiếu spec: file HTML trong `docs/audit-report/`, đọc `README.md` ở đó.
 - Gọi API: đọc `../superapp-backend/openapi/openapi.yaml`. Thiếu endpoint hoặc trường thì mở change ở backend, không tự đặt ra.
