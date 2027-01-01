@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Mẫu báo cáo kiểm tra. Cách dùng: README.md cùng thư mục.
+     Chép thành YYYY-MM-DD-<loại>.html, thay mọi chỗ trong [ngoặc vuông], xoá dòng và mục không dùng.
+     Bản gốc: superapp-backend/docs/audit-report/_template.html -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Loại báo cáo] [repo] [YYYY-MM-DD]</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbfa; --text: #1d2124; --muted: #596066; --line: #d9dcdd; --soft: #f0f2f1; --link: #0b5f8a;
+    --block: #a3201a; --major: #8a4b00; --minor: #45525c; --ok: #1c6b3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16191b; --text: #e7e9ea; --muted: #a3abb1; --line: #363c40; --soft: #1f2427; --link: #7cc4ea;
+      --block: #ff9a92; --major: #f2b866; --minor: #b6c2cb; --ok: #7fd49d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; text-wrap: balance; }
+  h2 { margin: 2.75rem 0 .75rem; font-size: 1.25rem; line-height: 1.3; }
+  h3 { margin: 0 0 .5rem; font-size: 1.05rem; line-height: 1.4; }
+  p, ul, ol { margin: 0 0 1rem; max-width: 70ch; }
+  a { color: var(--link); }
+  code, pre { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace; font-size: .9em; }
+  code { overflow-wrap: anywhere; }
+  pre { margin: 0 0 1rem; padding: .75rem 1rem; overflow-x: auto; background: var(--soft); border-radius: 6px; }
+  .lead { font-size: 1.1rem; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.25rem; margin: 1.5rem 0 0; padding: 1rem 0; border-block: 1px solid var(--line); }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; overflow-wrap: anywhere; }
+  .scroll { overflow-x: auto; margin: 0 0 1rem; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { padding: 0 0 .5rem; text-align: left; color: var(--muted); }
+  th, td { padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; white-space: nowrap; }
+  td.num, th.num { text-align: right; }
+  .tag { font-weight: 600; white-space: nowrap; }
+  .block { color: var(--block); } .major { color: var(--major); } .minor { color: var(--minor); } .ok { color: var(--ok); }
+  .finding { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .finding dl { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: .4rem 1rem; }
+  .finding dt { color: var(--muted); }
+  .finding dd { margin: 0; max-width: 65ch; }
+  @media (max-width: 36rem) {
+    .meta, .finding dl { grid-template-columns: 1fr; gap: 0; }
+    .meta dd, .finding dd { margin-bottom: .6rem; }
+  }
+  @media print {
+    :root { --bg: #fff; --text: #000; --muted: #444; --line: #bbb; --soft: #f3f3f3; --link: #000; --block: #8a1510; --major: #6e3b00; --minor: #333; --ok: #14502b; }
+    body { font-size: 11pt; } main { max-width: none; padding: 0; }
+    .finding, tr, pre { break-inside: avoid; } h2, h3 { break-after: avoid; }
+    pre { white-space: pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>[Pentest API đăng nhập và phân quyền]</h1>
+  <p class="lead"><strong>[Chưa đạt.]</strong> [Một đến hai câu: tìm thấy mấy lỗi chặn, nặng, nhẹ. Điều quan trọng nhất người đọc phải biết.]</p>
+  <dl class="meta">
+    <dt>Loại</dt><dd>[review | pentest | hieu-nang | doi-chieu-spec]</dd>
+    <dt>Repo và bản được kiểm</dt><dd>[superapp-backend], <code>[tag hoặc commit đầy đủ]</code></dd>
+    <dt>Ngày kiểm</dt><dd><time datetime="[YYYY-MM-DD]">[YYYY-MM-DD]</time></dd>
+    <dt>Người làm</dt><dd>[Tên]. [Agent nào giúp, hoặc "không dùng agent"]</dd>
+    <dt>Người xem lại</dt><dd>[Tên, hoặc "chưa có"]</dd>
+    <dt>Môi trường</dt><dd>[Máy, hệ điều hành, database, dữ liệu mẫu nào]</dd>
+    <dt>Phạm vi</dt><dd>[Gồm gì. Không gồm gì, vì sao]</dd>
+  </dl>
+</header>
+
+<section aria-labelledby="loi">
+  <h2 id="loi">Lỗi tìm thấy</h2>
+  <!-- Lỗi nặng trước. Mỗi dòng nối tới phần chi tiết bên dưới. Không có lỗi thì thay bảng bằng câu "Không tìm thấy lỗi trong phạm vi trên."
+       Mức: chặn = không được đưa bản mới lên. nặng = sửa trong sprint này. nhẹ = xếp lịch sau. -->
+  <div class="scroll" tabindex="0" role="region" aria-label="Bảng lỗi">
+  <table>
+    <thead><tr><th>Mã</th><th>Mức</th><th>Lỗi</th><th>Vị trí</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#L1">L1</a></td><td><span class="tag block">chặn</span></td><td>[Một câu]</td><td><code>[file:dòng]</code></td><td>[chưa sửa]</td></tr>
+      <tr><td><a href="#L2">L2</a></td><td><span class="tag major">nặng</span></td><td>[Một câu]</td><td><code>[file:dòng]</code></td><td><span class="ok">[đã sửa]</span>, <a href="[link PR]">[PR]</a></td></tr>
+      <tr><td><a href="#L3">L3</a></td><td><span class="tag minor">nhẹ</span></td><td>[Một câu]</td><td><code>[file:dòng]</code></td><td>[chưa sửa]</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- Repo public: lỗi CHƯA SỬA thì không ghi cách khai thác. Viết "đã gửi riêng cho [tên]" ở dòng Cách tái hiện. -->
+  <article class="finding" id="L1">
+    <h3>L1. [Tên lỗi] <span class="tag block">chặn</span></h3>
+    <dl>
+      <dt>Hậu quả</dt><dd>[Ai bị gì, mất gì]</dd>
+      <dt>Trái với</dt><dd>[Mã SEC, FR, AC hoặc QD]</dd>
+      <dt>Cách tái hiện</dt><dd>[Từng bước, hoặc "đã gửi riêng cho ..."]</dd>
+      <dt>Cách sửa</dt><dd>[Sửa gì, ở đâu]</dd>
+      <dt>Kiểm lại</dt><dd>[Ngày, commit, ai kiểm. Hoặc "chưa kiểm lại"]</dd>
+    </dl>
+  </article>
+</section>
+
+<!-- KẾT QUẢ: giữ một trong bốn khối dưới theo loại báo cáo, xoá ba khối còn lại. -->
+
+<section aria-labelledby="kq-review">
+  <h2 id="kq-review">Phần đã soát</h2><!-- review -->
+  <div class="scroll" tabindex="0" role="region" aria-label="Phần đã soát">
+  <table>
+    <thead><tr><th>Phần</th><th>Câu hỏi đặt ra</th><th>Kết quả</th></tr></thead>
+    <tbody><tr><td><code>[thư mục]</code></td><td>[Chiều gọi giữa module có đúng không?]</td><td>[đạt | xem L1 | chưa kiểm được]</td></tr></tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="kq-pentest">
+  <h2 id="kq-pentest">Đường tấn công đã thử</h2><!-- pentest -->
+  <div class="scroll" tabindex="0" role="region" aria-label="Đường tấn công đã thử">
+  <table>
+    <thead><tr><th>Vùng</th><th>Đã thử</th><th>Mã</th><th>Kết quả</th></tr></thead>
+    <tbody><tr><td>[Phân quyền]</td><td>[Gọi API duyệt bằng vai trò đội phát triển]</td><td>[SEC-2]</td><td><span class="ok">[bị chặn]</span></td></tr></tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="kq-hieu-nang">
+  <h2 id="kq-hieu-nang">Số đo</h2><!-- hieu-nang -->
+  <div class="scroll" tabindex="0" role="region" aria-label="Số đo">
+  <table>
+    <caption>[Số lần đo, thời gian chạy, số người dùng cùng lúc, mạng]</caption>
+    <thead><tr><th>Mã</th><th>Đo gì</th><th class="num">Ngưỡng</th><th class="num">Đo được</th><th class="num">Lần trước</th><th>Kết luận</th></tr></thead>
+    <tbody><tr><td>[PERF-1]</td><td>[95% yêu cầu xong trong]</td><td class="num">[500 ms]</td><td class="num">[... ms]</td><td class="num">[chưa có]</td><td>[đạt]</td></tr></tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="kq-doi-chieu">
+  <h2 id="kq-doi-chieu">AC đã đối chiếu</h2><!-- doi-chieu-spec -->
+  <p>[Bao nhiêu AC trong phạm vi: đạt mấy, chưa đạt mấy, chưa làm mấy, chưa kiểm được mấy.]</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="AC đã đối chiếu">
+  <table>
+    <thead><tr><th>AC</th><th>Test hoặc cách thử</th><th>Kết quả</th><th>Ghi chú</th></tr></thead>
+    <tbody><tr><td>[AC-xx.y]</td><td><code>[file::tên test]</code></td><td>[đạt | chưa đạt | chưa làm | chưa kiểm được]</td><td>[Code và spec lệch ở đâu]</td></tr></tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="chua-kiem">
+  <h2 id="chua-kiem">Chưa kiểm được</h2>
+  <!-- Không được xoá mục này. Kiểm hết thì ghi "Không có". -->
+  <ul><li>[Phần nào], vì [lý do]. [Cần gì để kiểm]</li></ul>
+</section>
+
+<section aria-labelledby="lenh">
+  <h2 id="lenh">Lệnh đã chạy</h2>
+  <pre><code>[lệnh, chép nguyên để người khác chạy lại được]</code></pre>
+</section>
+
+<section aria-labelledby="viec">
+  <h2 id="viec">Việc tiếp theo</h2>
+  <!-- Lỗi cần đổi hành vi thì mở spec PR, không sửa yêu cầu trong báo cáo. -->
+  <ol><li>[Việc], [ai làm], [hạn], <a href="[link issue]">[issue]</a></li></ol>
+</section>
+
+</main>
+</body>
+</html>

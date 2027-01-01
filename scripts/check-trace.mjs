@@ -108,6 +108,8 @@ function checkRepo() {
   }
 
   for (const path of files.filter((path) => isDelta(path) || /^openspec\/specs\/.+\.md$/.test(path))) {
+    // Archive chép nguyên chú thích của mẫu vào spec chính thức, và bỏ phần Purpose có chú thích mà không báo lỗi.
+    if (read(path).includes("<!--")) errors.push(`${path} còn chú thích <!-- --> của mẫu, xoá trước khi archive`);
     read(path).split("\n").forEach((line, i) => {
       if (line.startsWith("#### Scenario:") && !acIds(line).length && !line.includes("(chưa có AC)")) {
         warnings.push(`${path}:${i + 1} kịch bản chưa ghi mã AC hoặc "(chưa có AC)"`);

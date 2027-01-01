@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: superapp
 skillsScope: project
 
 context: |
@@ -16,6 +16,7 @@ rules:
     - Ghi rõ phần không làm và các giả định chưa được chốt.
     - Change đụng repo khác thì ghi tên repo đó và dùng cùng tên change ở mọi repo.
   specs:
+    - Xoá mọi chú thích <!-- --> của mẫu. Archive chép chúng vào spec chính thức và bỏ mất phần Purpose.
     - Mỗi yêu cầu có chữ MUST và ghi mã FR. FR chỉ làm một phần thì ghi "một phần".
     - Mỗi yêu cầu có ít nhất một kịch bản WHEN/THEN. Tên kịch bản ghi mã AC, không có AC tương ứng thì ghi "(chưa có AC)".
   design:

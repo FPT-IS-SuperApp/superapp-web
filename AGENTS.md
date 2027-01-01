@@ -13,6 +13,8 @@ Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ n
 - Mở nhánh, mở PR, hoặc không chắc ai duyệt: đọc `../superapp-backend/docs/workflow.md`.
 - Đưa bản mới lên, hoặc quay lại bản cũ: đọc `../superapp-backend/docs/shipping.md`.
 - Cài máy từ đầu: đọc `../superapp-backend/docs/onboarding.md`.
+- Vẽ hoặc sửa sơ đồ, kể cả trong `design.md`: đọc `../superapp-backend/specs/diagrams/README.md`. Chỉ dùng Mermaid trong `.md`.
+- Viết báo cáo review, pentest, hiệu năng, đối chiếu spec: file HTML trong `docs/audit-report/`, đọc `README.md` ở đó.
 - Gọi API: đọc `../superapp-backend/openapi/openapi.yaml`. Thiếu endpoint hoặc trường thì mở change ở backend, không tự đặt ra.
 - Ẩn hoặc hiện nút theo vai trò: đọc `../superapp-backend/specs/actors-and-permissions.md`.
 - Đóng gói mini-app hoặc sửa manifest: đọc `../superapp-backend/specs/mini-app-package.md`.
@@ -81,7 +83,7 @@ node --test scripts/*.test.mjs
 Code PR có change thì thêm `node scripts/check-trace.mjs --change <tên>`. Trước khi mở PR, chạy skill `review-pr`.
 
 - CI của repo này không có `specs/`, nên mã chỉ được đối chiếu đủ khi chạy trên máy có `../superapp-backend`. Thấy "CHƯA KIỂM được mã" thì chưa xong.
-- `scripts/check-trace.mjs`, `.agents/roles/`, skill `review-pr` và `ship-sprint` có bản gốc ở `superapp-backend`. Sửa ở đó rồi chép sang.
+- `scripts/check-trace.mjs`, `.github/workflows/spec-check.yml`, `.agents/roles/`, `openspec/schemas/superapp/`, `docs/audit-report/_template.html`, skill `review-pr` và `ship-sprint` có bản gốc ở `superapp-backend`. Sửa ở đó rồi chép sang.
 
 ## graphify
 

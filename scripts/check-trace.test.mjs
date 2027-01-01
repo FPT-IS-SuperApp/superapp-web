@@ -121,6 +121,10 @@ describe("check-trace", { concurrency: 8 }, () => {
     await fails(t, { ".codex/agents/spec_reviewer.toml": null }, /spec_reviewer\.toml/);
   });
 
+  test("spec còn chú thích của mẫu", async (t) => {
+    await fails(t, { "openspec/changes/uc-04-nop-goi/specs/catalog/spec.md": "## Purpose\n<!-- điền vào đây -->\n" }, /spec\.md còn chú thích/);
+  });
+
   test("kịch bản thiếu mã AC chỉ là cảnh báo", async (t) => {
     const r = await run(repo(t, { "openspec/changes/uc-04-nop-goi/specs/catalog/spec.md": "#### Scenario: A\n#### Scenario: B (AC-04.1)\n" }));
     assert.equal(r.code, 0, r.out);
