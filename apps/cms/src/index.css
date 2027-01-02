@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Mã màu lấy từ docs/design-system.md. Đổi màu thì chỉ đổi ở đây. */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-page: #ecf2ee;
+  --color-surface: #f2f8f4;
+  --color-low: #e7efea;
+  --color-container: #dee4e0;
+  --color-ink: #171d1b;
+  --color-ink-hover: #2c3431;
+  --color-on-ink: #f2f8f4;
+  --color-soft: #424846;
+  --color-outline: #59605d;
+  --color-line: #c2c8c4;
+  --color-accent: #789575;
+  --color-on-accent: #07200a;
+
+  --color-ok: #e2f1e8;
+  --color-on-ok: #1f5c43;
+  --color-warn: #fff1d6;
+  --color-on-warn: #6b4700;
+  --color-bad: #ffedea;
+  --color-on-bad: #690005;
+  --color-error: #93000a;
+
+  --color-diff-add: #d3ebdc;
+  --color-diff-remove: #fbddd8;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  label,
+  summary {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  textarea {
+    caret-color: var(--color-ink);
+  }
+  code {
+    font-variant-ligatures: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Những phần trình duyệt tự vẽ cũng theo bảng màu. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+::selection {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
