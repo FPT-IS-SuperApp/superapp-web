@@ -20,13 +20,11 @@ flowchart TD
   sdk -->|"JS bridge"| host["App chủ<br>superapp-mobile"]
   classDef ours fill:#e6f5e9,stroke:#222,color:#111
   classDef other fill:#fff,stroke:#222,color:#111
-  class screens,client,types,session,mini,sdk ours
-  class api,host other
+  class screens,client,types,session,sdk ours
+  class api,host,mini other
 ```
 
-Ô xanh là phần của repo này. CMS và SDK không gọi nhau. Mini-app không gọi thẳng bridge, chỉ qua SDK.
-
-> [MÂU THUẪN: MT-17. QD-64 để mini-app mẫu ở repo thứ tư, `demo-local` đặt trong repo này.]
+Ô xanh là phần của repo này. Mini-app nằm ở `superapp-miniapps` (QD-106). CMS và SDK không gọi nhau. Mini-app không gọi thẳng bridge, chỉ qua SDK.
 
 ## Màn hình CMS theo vai trò
 
