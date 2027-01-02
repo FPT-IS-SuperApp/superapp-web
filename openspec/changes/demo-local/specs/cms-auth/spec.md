@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Cho người trình bày demo vào CMS bằng tài khoản mẫu và chỉ thấy việc của vai trò đó.
+Cho người trình bày demo vào CMS bằng tài khoản mẫu.
 
 ## ADDED Requirements
 
@@ -20,12 +20,12 @@ CMS MUST không cho tài khoản chỉ có vai trò người dùng vào các mà
 - **WHEN** người trình bày chọn An
 - **THEN** CMS báo tài khoản không có quyền vào CMS và không hiện màn hình quản lý
 
-### Requirement: Hiện màn hình theo vai trò
-CMS MUST chỉ hiện các mục và nút mà vai trò đang đăng nhập được dùng. Việc chặn thật vẫn nằm ở API (FR-3.1).
+### Requirement: Hiện đủ màn hình cho quản trị viên
+CMS MUST hiện đủ các màn hình cho quản trị viên, gồm cả màn hình còn dùng dữ liệu giả (FR-3.1, một phần). Ẩn màn hình theo từng vai trò làm sau demo (QD-110).
 
-#### Scenario: Đội phát triển không thấy nút duyệt
-- **WHEN** Bình mở một phiên bản "Chờ duyệt"
-- **THEN** trang không có nút phê duyệt, từ chối, phát hành hay thu hồi
+#### Scenario: Mở CMS lần đầu (chưa có AC)
+- **WHEN** người trình bày mở CMS và chưa chọn tài khoản nào
+- **THEN** CMS vào sẵn bằng tài khoản quản trị viên mẫu và hiện đủ các mục trong menu
 
 ### Requirement: Đăng xuất và hết phiên
 CMS MUST cho đăng xuất, và đưa người dùng về trang đăng nhập khi API báo phiên không còn hiệu lực (FR-1.2, một phần).

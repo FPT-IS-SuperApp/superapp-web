@@ -1,6 +1,6 @@
 # superapp-web
 
-Repo này sẽ gồm CMS React (`cms`), SDK TypeScript cho mini-app (`sdk`) và mini-app mẫu. Hiện chưa có code, khung repo nằm trong change `demo-local`.
+Repo này sẽ gồm CMS React (`apps/cms`) và SDK TypeScript cho mini-app (`packages/sdk`). Mini-app nằm ở repo `superapp-miniapps` (QD-106). Hiện mới có CMS chạy dữ liệu giả, phần còn lại nằm trong change `demo-local`.
 Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ nằm ở đó. Không thấy `../superapp-backend/specs/` thì dừng và báo người dùng, đừng đoán luật nghiệp vụ.
 
 ## Đọc gì khi nào
@@ -24,9 +24,7 @@ Cần clone `superapp-backend` cạnh repo này, vì bản gốc nghiệp vụ n
 
 ## Kiến trúc và chỗ đặt code
 
-Cây thư mục đề xuất nằm ở `openspec/changes/demo-local/design.md`, đang chờ Phúc chốt: `apps/cms`, `packages/sdk`, `miniapps/reimbursement`. Chưa chốt thì không tự dựng khung.
-
-[MÂU THUẪN: MT-17. QD-64 đã chốt để mini-app mẫu ở repo thứ tư, còn `demo-local` đặt ở `miniapps/reimbursement` trong repo này.]
+Cây thư mục đã chốt (QD-108): `apps/cms`, `packages/sdk`. Chi tiết ở `openspec/changes/demo-local/design.md`.
 
 - Luật nghiệp vụ nằm ở API. Web chỉ dùng port ở rìa: gọi API, bridge, lưu trên máy. Component không gọi thẳng `fetch`, `window.SuperAppBridge` hay `sessionStorage`.
 - CMS chia theo `features/`, mỗi màn hình một thư mục, giữ giao diện và lời gọi API của chính nó.

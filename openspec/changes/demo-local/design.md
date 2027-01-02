@@ -2,7 +2,7 @@
 
 ## Context
 
-Repo đang trống. Vòng 1 đã chốt: SDK và ba mini-app nằm chung repo này, bản gốc giao thức JS bridge nằm ở SDK.
+Repo mới có CMS chạy dữ liệu giả ở `apps/cms`. SDK và bản gốc giao thức JS bridge nằm ở repo này. Ba mini-app nằm ở `superapp-miniapps` (QD-106).
 
 ## Goals / Non-Goals
 
@@ -24,9 +24,10 @@ Repo đang trống. Vòng 1 đã chốt: SDK và ba mini-app nằm chung repo n�
 | --- | --- |
 | `apps/cms` | CMS, React, TypeScript, Vite |
 | `packages/sdk` | SDK và kiểu dữ liệu của bridge |
-| `miniapps/reimbursement` | Mini-app Hoàn ứng |
 
-Dùng npm workspaces, không thêm công cụ quản lý monorepo.
+Dùng pnpm workspaces (QD-109), không thêm công cụ quản lý monorepo.
+
+Mini-app Hoàn ứng nằm ở `apps/reimbursement` trong repo `superapp-miniapps`. Repo đó cài SDK từ file do `pnpm pack` tạo ra, chưa đưa SDK lên npm.
 
 ### 2. CMS gọi API
 
@@ -69,7 +70,7 @@ Viết bằng TypeScript, không dùng framework. App chủ chặn mã ngoài g�
 
 Mã là `vn.fpt.demo.reimbursement`, tên là "Hoàn ứng chi phí", khai quyền `user.profile` với lý do "Ghi tên người gửi đơn" và không khai domain nào.
 
-Lệnh `npm run pack` build, chép `manifest.json` vào gốc rồi nén thành `.zip`. Lệnh kiểm manifest theo schema của backend trước khi nén.
+Lệnh `pnpm run pack` build, chép `manifest.json` vào gốc rồi nén thành `.zip`. Lệnh kiểm manifest theo schema của backend trước khi nén.
 
 ## Risks / Trade-offs
 
@@ -79,4 +80,4 @@ Lệnh `npm run pack` build, chép `manifest.json` vào gốc rồi nén thành 
 
 ## Open Questions
 
-- Phúc chốt GD-8: demo có cần gửi đơn lên máy chủ không?
+Không còn. GD-8 đã chốt: demo không gửi đơn lên máy chủ (QD-107).
