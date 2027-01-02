@@ -1,0 +1,39 @@
+schema: superapp
+skillsScope: project
+
+context: |
+  Viết mọi tài liệu OpenSpec bằng tiếng Việt, câu ngắn. Tiêu đề khung của OpenSpec, MUST, WHEN/THEN, tên trong code, endpoint và mã lỗi giữ tiếng Anh.
+  Nguồn nghiệp vụ gốc là specs/ trong superapp-backend: business-requirements (vì sao), use-cases (ai làm gì, kèm AC), entities (danh từ và luật). Đọc UC liên quan trước khi viết proposal.
+  openspec/specs/ mô tả hành vi đang chạy thật và chỉ đổi khi archive một change đã xong.
+  Quyết định đã chốt nằm ở docs/decisions.md và docs/adr/ trong superapp-backend.
+  Giữ nguyên mã R, UC, FR, AC, QD, ADR. Một FR có thể nằm ở nhiều repo, mỗi repo chỉ viết phần của mình.
+  Bản gốc của openapi.yaml và schema manifest nằm ở superapp-backend.
+  Bản gốc của giao thức JS bridge nằm ở SDK, trong superapp-web.
+
+rules:
+  proposal:
+    - 'Dòng đầu ghi truy vết, ví dụ "Truy vết: S21 | UC-04 | R3 | FR-3.3".'
+    - Ghi rõ phần không làm và các giả định chưa được chốt.
+    - Change đụng repo khác thì ghi tên repo đó và dùng cùng tên change ở mọi repo.
+  specs:
+    - Xoá mọi chú thích <!-- --> của mẫu. Archive chép chúng vào spec chính thức và bỏ mất phần Purpose.
+    - Mỗi yêu cầu có chữ MUST và ghi mã FR. FR chỉ làm một phần thì ghi "một phần".
+    - Mỗi yêu cầu có ít nhất một kịch bản WHEN/THEN. Tên kịch bản ghi mã AC, không có AC tương ứng thì ghi "(chưa có AC)".
+  design:
+    - 'Có bảng Quyết định với bốn cột: quyết định, phương án đã bỏ, ai đề xuất (người hay AI), ai chốt.'
+    - Ghi module, lớp và port bị đụng tới.
+  tasks:
+    - Mỗi việc ghi cách kiểm tra là đã xong.
+    - 'Nhóm việc cuối là bảng AC và test tương ứng. AC không có test thì ghi "Không test AC-xx.y: lý do".'
+
+operations:
+  apply:
+    guidance:
+      - Viết test trước, tên test có mã AC.
+      - Nhánh code chỉ sửa tasks.md và design.md của change. Cần đổi proposal hoặc spec thì dừng lại và mở spec PR.
+  archive:
+    guidance:
+      - Archive sau khi code PR đã gộp vào main và lệnh node scripts/check-trace.mjs --change <tên> đạt.
+
+references:
+  - { id: superapp-backend, remote: "https://github.com/FPT-IS-SuperApp/superapp-backend.git" }

@@ -1,0 +1,62 @@
+name: spec-check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited] # edited: sửa tiêu đề PR thì kiểm lại
+  push:
+    branches: [main] # shipping.md đòi CI của main xanh trước khi gắn tag
+
+permissions:
+  contents: read
+
+jobs:
+  spec-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # cần đủ lịch sử để so với base
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.20.0"
+      - name: Spec đúng mẫu OpenSpec
+        if: ${{ !cancelled() }}
+        run: npx -y @fission-ai/openspec@2.5.0 validate --all --strict
+        env:
+          OPENSPEC_TELEMETRY: "0"
+      - name: Test của check-trace
+        if: ${{ !cancelled() }}
+        run: node --test scripts/*.test.mjs
+      - name: Mã R, UC, FR, AC nối được với nhau
+        if: ${{ !cancelled() }}
+        run: node scripts/check-trace.mjs
+      - name: Code và spec không đi chung một PR
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: node scripts/check-trace.mjs --pr "$BASE_SHA"
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+
+  diagrams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22.20.0"
+      - name: Vẽ thử mọi sơ đồ Mermaid
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: |
+          echo '{"args":["--no-sandbox"]}' > /tmp/puppeteer.json # máy ảo của CI không cho Chrome tạo sandbox
+          find specs docs openspec -name '*.md' -exec grep -l '^```mermaid' {} + 2>/dev/null > /tmp/files || true
+          while read -r file; do
+            echo "== $file"
+            npx -y @mermaid-js/mermaid-cli@12.2.0 -q -p /tmp/puppeteer.json -i "$file" -o /tmp/out.md < /dev/null
+          done < /tmp/files
